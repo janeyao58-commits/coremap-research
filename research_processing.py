@@ -1,12 +1,13 @@
 """Processing adapted from the user-confirmed GLZ_166_Rerun_ROI.py.
 
 Only job-local output paths and error handling are adapted for the web service.
-Registration parameters remain ANTs defaults, as in the research script.
+Registration uses research defaults with a fixed seed and one ITK thread.
 """
 import os
 
 for name in ('ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS', 'NSLOTS', 'OMP_NUM_THREADS'):
-    os.environ[name] = '4'
+    os.environ[name] = '1'
+os.environ['ANTS_RANDOM_SEED'] = '20260921'
 
 from pathlib import Path
 import numpy as np
@@ -30,6 +31,9 @@ def load_atlas(path, reference):
 
 def register_core(cbf_path, core_path, template_path, output, progress):
     import ants
+    # ANTsPy 0.6.3 reads its seed from config, not the legacy keyword.
+    # Keep Rigid/SyN unchanged; deterministic=True would require Repro transforms.
+    ants.config.set_ants_deterministic(on=False, seed_value=20260921)
     output = Path(output)
     reference = read_rpi(template_path)
     moving = read_rpi(cbf_path)

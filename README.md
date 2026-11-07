@@ -10,7 +10,7 @@ Source: `GLZ_166_Rerun_ROI.py`; SHA-256 is recorded in RESEARCH_SOURCE.json.
 
 * CBF, core and the MNI152 T1 1-mm brain reference are reoriented to RPI.
 * ANTs Rigid is followed by SyN initialized with the returned Rigid transform. The other registration arguments use ANTs defaults, as in the source.
-* No additional 2-mm input resampling, percentile clipping, or website-specific iterations/metrics/seed is used. Worker threads are four.
+* No additional 2-mm input resampling, percentile clipping, or website-specific iterations/metrics are used. Registration seed is fixed to 20260921 and worker ITK threads to one. ANTsPy 0.6.3 is configured through ants.config.set_ants_deterministic(on=False, seed_value=20260921), preserving Rigid and SyN rather than switching to Repro transforms.
 * The core is transformed with genericLabel, using SyN's returned transform list without adding the initializer again.
 * Atlases are aligned to the reference with genericLabel when needed. Core and regional volumes count mask values greater than zero times reference voxel volume.
 * AAL/JHU implement the source's quantification. The existing Brainnetome atlas is quantified using the same rule; the source itself does not include Brainnetome.

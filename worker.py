@@ -1,7 +1,8 @@
 """One isolated process per imaging job; exit releases ANTs memory."""
 import os
 for name in ('ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS', 'NSLOTS', 'OMP_NUM_THREADS'):
-    os.environ[name] = '4'
+    os.environ[name] = '1'
+os.environ['ANTS_RANDOM_SEED'] = '20260921'
 from pathlib import Path
 import json
 import sys
