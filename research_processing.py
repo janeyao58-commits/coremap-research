@@ -1,8 +1,5 @@
-"""Processing adapted from the user-confirmed GLZ_166_Rerun_ROI.py.
+"""Spatial normalization (Rigid + SyN) and multi-atlas ROI quantification."""
 
-Only job-local output paths and error handling are adapted for the web service.
-Registration uses research defaults with a fixed seed and one ITK thread.
-"""
 import os
 
 for name in ('ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS', 'NSLOTS', 'OMP_NUM_THREADS'):
