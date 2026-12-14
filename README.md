@@ -19,6 +19,7 @@ CoreMap is an automated, CPU-only framework that repurposes routinely generated 
    - Based on the DSA-defined culprit lesion hemisphere (`Left` or `Right`), regional core burdens are extracted for the five fixed ipsilateral ROI features per side.
 3. Frozen Prediction Models (`model.py`, `dist/models.json`):
    - Applies frozen hemisphere-specific M2 Ridge logistic regression models (Base vs. ROI-augmented; no retraining or feature reselection occurs in the app).
+   - The Base model includes age, sex, baseline NIHSS score, and total ischemic core volume in MNI space; the ROI-augmented model additionally includes the five fixed ipsilateral ROI features.
    - Left-sided ROIs: `BN_159` (Volume), `BN_57` (Binary), `JHU_18` (Binary), `JHU_26` (Binary), `JHU_34` (Binary).
    - Right-sided ROIs: `AAL_14` (Volume), `AAL_78` (Proportion), `BN_158` (Volume), `BN_62` (Binary), `JHU_33` (Proportion).
 
@@ -28,4 +29,4 @@ Requires Python 3.11:
 
 ```bash
 pip install -r requirements.txt
-streamlit run coremap_original.py
+streamlit run coremap_original.py```
