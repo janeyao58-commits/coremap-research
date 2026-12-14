@@ -43,7 +43,7 @@ def register_core(cbf_path, core_path, template_path, output, progress):
                             type_of_transform='SyN',
                             initial_transform=rigid['fwdtransforms'][0],
                             outprefix=str(output / 'syn_'))
-    # Use exactly the list returned by SyN, as the research script does.
+    # Use exactly the list returned by SyN.
     # The Rigid initializer must not be appended a second time.
     transforms = syn['fwdtransforms']
     progress('Transforming Core with research genericLabel interpolation…')
