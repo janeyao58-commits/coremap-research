@@ -29,4 +29,5 @@ Requires Python 3.11:
 
 ```bash
 pip install -r requirements.txt
-streamlit run coremap_original.py```
+streamlit run coremap_original.py
+```
